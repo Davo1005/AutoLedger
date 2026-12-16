@@ -125,6 +125,9 @@ public sealed class LedgerJourney(ITestOutputHelper output)
                 Assert.Equal(1, await db.Receipts.CountAsync());
                 Assert.True((await db.Set<Reservation>().SingleAsync()).ExpiresUtc <= DateTimeOffset.UtcNow);
                 Assert.Equal(1, await db.Set<LedgerEvent>().CountAsync(e => e.Operation == "reservation-closed-on-sale"));
+                using var importOwner = await LoginAsync(reopened, "owner", passwords["owner"]);
+                await VehicleImportChecks.RunAsync(importOwner, other, sales, accountant);
+                output.WriteLine("Import preview and atomic commit passed mixed rows, escaped 128 KiB JSON content, races, roles, CSRF and tenant reuse.");
                 await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"Leads\" RENAME TO \"TestUnavailableLeads\"");
                 using var failure = await owner.GetAsync("/api/v1/leads");
                 Assert.Equal(HttpStatusCode.InternalServerError, failure.StatusCode);
@@ -211,7 +214,8 @@ public sealed class LedgerJourney(ITestOutputHelper output)
             ["AutoLedger:SalesPassword"] = passwords["sales"], ["AutoLedger:AccountantPassword"] = passwords["accountant"],
             ["AutoLedger:OtherOwnerPassword"] = passwords["other-owner"],
             ["AutoLedger:LocalIdleStop"] = previewDirectory is null ? "false" : "true",
-            ["AutoLedger:PreviewControlDirectory"] = previewDirectory
+            ["AutoLedger:PreviewControlDirectory"] = previewDirectory,
+            ["AutoLedger:TemporaryFixture"] = previewDirectory is null ? "false" : "true"
         });
         var app = await LedgerHost.CreateAsync(builder);
         app.Urls.Add("http://127.0.0.1:0");
@@ -221,11 +225,16 @@ public sealed class LedgerJourney(ITestOutputHelper output)
 
     private static async Task<HttpClient> LoginAsync(WebApplication app, string name, string password)
     {
-        var client = new HttpClient(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
+        var cookies = new CookieContainer();
+        var client = new HttpClient(new HttpClientHandler { UseProxy = false, CookieContainer = cookies })
             { BaseAddress = new Uri(app.Urls.Single()) };
         var session = await Read(client, "/api/v1/session");
         client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", session.GetProperty("csrfToken").GetString());
         var authenticated = await Post(client, "/api/v1/login", new { userName = name, password });
+        var cookieNames = cookies.GetCookies(client.BaseAddress!).Cast<Cookie>().Select(cookie => cookie.Name).ToArray();
+        var fixture = app.Configuration.GetValue<bool>("AutoLedger:TemporaryFixture");
+        Assert.Contains(fixture ? "AutoLedger.Test.Session" : "AutoLedger.Session", cookieNames);
+        Assert.Contains(fixture ? "AutoLedger.Test.Csrf" : "AutoLedger.Csrf", cookieNames);
         client.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
         client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", authenticated.GetProperty("csrfToken").GetString());
         return client;

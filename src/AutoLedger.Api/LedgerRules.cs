@@ -12,12 +12,15 @@ public static class LedgerRules
 {
     public static decimal Money(decimal amount)
     {
-        if (amount <= 0 || amount > 999_999_999_999.99m || decimal.Round(amount, 2) != amount)
+        if (!IsValidMoney(amount))
         {
             throw new LedgerFailure(400, "invalid_amount", "Enter a positive amount of at most 999999999999.99 with up to two decimal places.");
         }
         return amount;
     }
+
+    internal static bool IsValidMoney(decimal amount) =>
+        amount > 0 && amount <= 999_999_999_999.99m && decimal.Round(amount, 2) == amount;
 
     public static decimal Rate(decimal unitsPerUsd)
     {
@@ -33,12 +36,17 @@ public static class LedgerRules
 
     public static string Stock(string? id)
     {
-        var stock = id?.Trim().ToUpperInvariant();
-        if (stock is not { Length: >= 1 and <= 40 } || !char.IsAsciiLetterOrDigit(stock[0]) ||
-            !stock.All(c => char.IsAsciiLetterOrDigit(c) || c == '-'))
+        if (!TryStock(id, out var stock))
         {
             throw new LedgerFailure(400, "invalid_stock_id", "Use up to 40 letters, digits or hyphens for the stock ID, starting with a letter or digit.");
         }
         return stock;
+    }
+
+    internal static bool TryStock(string? id, out string stock)
+    {
+        stock = id?.Trim().ToUpperInvariant() ?? "";
+        return stock.Length is >= 1 and <= 40 && char.IsAsciiLetterOrDigit(stock[0]) &&
+            stock.All(c => char.IsAsciiLetterOrDigit(c) || c == '-');
     }
 }

@@ -1,0 +1,4 @@
+stockId,purchaseAmount,purchaseCurrency
+DEMO-CSV-101,12000.00,USD
+DEMO-CSV-102,-750.00,USD
+DEMO-CSV-103,5100.00,EUR

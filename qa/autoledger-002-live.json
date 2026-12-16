@@ -1,0 +1,37 @@
+{
+  "releaseId": "91d4d2b432fa43c78ac21099f19c138d",
+  "verifiedUtc": "2026-12-16T19:24:28.788959+00:00",
+  "scriptSha256": "0068A23EBB0D230214418F977D2C0F914E3D2F5FEAC29424AA5CF4EC6CE05D74",
+  "apiSha256": "93AD76CC530D902055264B2D8E69EC2F5B3B173485B0147F86C4CDDA3FAC0AFC",
+  "rows": [
+    [
+      2,
+      []
+    ],
+    [
+      3,
+      [
+        "invalid_amount"
+      ]
+    ],
+    [
+      4,
+      [
+        "unsupported_currency"
+      ]
+    ]
+  ],
+  "savedCount": 0,
+  "inventoryBefore": 26,
+  "inventoryAfter": 26,
+  "existingCard": {
+    "stockId": "AL-DEMO-001",
+    "sales": 1,
+    "landedUsd": 15500.0,
+    "saleUsd": 18000.0,
+    "profitUsd": 2500.0,
+    "receivedUsd": 6000.0,
+    "dueUsd": 12000.0
+  },
+  "page": "/?view=import"
+}

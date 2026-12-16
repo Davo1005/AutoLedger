@@ -24,6 +24,14 @@ The seed records a 12,000 USD purchase, 2,500 USD shipping and a 400,000 AMD rep
 
 ## Test, stop and reopen
 
+### Import vehicles
+
+Sign in as `owner` and open `/?view=import` on the running demo. The [mixed sample](web/public/examples/vehicle-import-review.csv) contains three rows. Preview the rows, switch languages and inspect the amount and currency errors. Correct the negative price and change the unsupported currency to USD in your local copy. Select the corrected file and confirm. A successful commit adds every row in one transaction. Repeating it keeps the saved cars and returns a conflict. Each file can contain up to 200 data rows and 128 KiB of UTF-8 CSV.
+
+If upgrading an existing checkout, close its pages, stop the running demo and run `python demo.py prepare` before starting the new revision. This rebuilds the API and installs the matching browser assets alongside the existing local database.
+
+### Run the tests
+
 ```text
 python demo.py test
 python demo.py status
@@ -36,12 +44,12 @@ The test command runs the Release build, xUnit tests and HTTP integration checks
 ## Source and verification
 
 - [Architecture and data model](docs/ARCHITECTURE.md)
-- [Verified behavior and open work](qa/autoledger-001.md)
+- [Current handoff](HANDOFF.md), [settlement verification](qa/autoledger-001.md) and [import verification](qa/autoledger-002.md)
 - [Product requirements](01_AutoDealer_MasterPrompt.md)
 - [Application and compiled UI fingerprints](docs/accepted-files.sha256)
 - [Dealer presentation](marketing/index.html)
 - [Third-party component inventory](docs/components/third-party.csv) and [license](LICENSE)
 
-The native launcher serves the included three-file UI from the accepted build. To build the UI from source, run `npm ci` and `npm run build` in `web/` with Node 24. The compiled application is written to `web/dist`. See the [contributor instructions](AGENTS.md) for source verification.
+The native launcher serves the included UI and import sample from the accepted build. To build the UI from source, run `npm ci` and `npm run build` in `web/` with Node 24. The compiled application is written to `web/dist`. See the [contributor instructions](AGENTS.md) for source verification.
 
 An alternative Docker Compose configuration builds both UI and API from source and stores PostgreSQL and application keys in named volumes. Run `python demo.py compose-env`, then `docker compose --env-file .local/demo/compose.env up --build -d`. The containerized site binds to 127.0.0.1 on the configured HTTP port. After closing demo sessions, `docker compose --env-file .local/demo/compose.env down` stops the services and retains the volumes. Use one installation mode per demo.

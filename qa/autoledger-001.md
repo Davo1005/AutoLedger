@@ -9,6 +9,6 @@
 | Automated backend | Seven unit tests and one PostgreSQL/HTTP integration scenario passed on the accepted build. |
 | Restore | An isolated database restore reproduced the stock and sale totals. |
 
-Run the tests in this checkout with `python demo.py test`. Its fresh-clone setup, seeded example, shutdown and reopen require a separate verification on the exported tree. The acceptance above describes the source release.
+The exported settlement revision passed independent clean-clone verification of the file hashes, native start, seed, tests, shutdown, wake and saved example. To reproduce the backend suite run `python demo.py test`.
 
-Next functional work includes CSV import preview and atomic commit, richer inventory metadata and correction records. Production rollout also requires authentication hardening, controlled operational backups, package review and installation testing on the target environment. Use synthetic records for this demo.
+The [following import release](autoledger-002.md) adds CSV preview and atomic commit. The remaining product backlog includes richer inventory metadata and correction records. Production rollout also requires authentication hardening, controlled operational backups, package review and installation testing on the target environment. Use synthetic records for this demo.

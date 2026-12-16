@@ -10,7 +10,7 @@ export type Card = VehicleRow & {
 };
 
 export class ApiError extends Error {
-  constructor(readonly status: number, message: string, readonly code?: string) { super(message); }
+  constructor(readonly status: number, message: string, readonly code?: string, readonly payload?: unknown) { super(message); }
 }
 
 async function requestResponse(path: string, csrf?: string, body?: object, signal?: AbortSignal, accept="application/json"): Promise<Response> {
@@ -25,7 +25,7 @@ async function requestResponse(path: string, csrf?: string, body?: object, signa
   }
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}));
-    throw new ApiError(response.status, problem.detail || problem.title || "", problem.code);
+    throw new ApiError(response.status, problem?.detail || problem?.title || "", problem?.code, problem);
   }
   return response;
 }

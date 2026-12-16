@@ -6,13 +6,16 @@ import VehicleCard,{statusText,type Action} from "./VehicleCard";
 import {EntryDialog,Form,RateForm,type Values} from "./Forms";
 import {trackLocalPreviewPage} from "./local-preview";
 import {LanguageSelect, calendarDate, rateNumber, problemLabel} from "./locale";
+import VehicleImport from "./VehicleImport";
+import {importCopy} from "./import-copy";
 import "./style.css";
 
-type View={page:"inventory"|"rates"|"card";stockId?:string};
+type View={page:"inventory"|"rates"|"card"|"import";stockId?:string};
 function locationView():View{
   const query=new URLSearchParams(location.search);
   if(query.get("stock"))return {page:"card",stockId:query.get("stock")!};
-  return {page:query.get("view")==="rates"?"rates":"inventory"};
+  const page=query.get("view");
+  return {page:page==="rates" || page==="import"?page:"inventory"};
 }
 
 function App(){
@@ -32,7 +35,7 @@ function App(){
   useEffect(()=>{document.documentElement.lang=lang;localStorage.setItem("autoledger.language",lang)},[lang]);
   function clear(){setCard(null);setRows([]);setRates([]);setTotal(0);setAction(null);setNotice("");setFault("")}
   function navigate(next:View){
-    const url=new URL(location.href);url.search="";if(next.page==="card")url.searchParams.set("stock",next.stockId!);if(next.page==="rates")url.searchParams.set("view","rates");
+    const url=new URL(location.href);url.search="";if(next.page==="card")url.searchParams.set("stock",next.stockId!);if(next.page==="rates" || next.page==="import")url.searchParams.set("view",next.page);
     history.pushState(null,"",url);clear();setView(next);
   }
   useEffect(()=>{function pop(){clear();setView(locationView())}window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop)},[]);
@@ -55,7 +58,7 @@ function App(){
     return()=>window.removeEventListener("pageshow",restore);
   },[]);
   useEffect(()=>{
-    if(!session?.authenticated)return;
+    if(!session?.authenticated || view.page==="import")return;
     const c=new AbortController();
     async function read(){
       setLoading(true);setFault("");
@@ -93,8 +96,9 @@ function App(){
     setAction(null);if(action==="new")navigate({page:"card",stockId:id});else reload(n=>n+1);setNotice("updated");
   }
   return <div className="app"><aside><a className="brand" href="./" onClick={e=>{e.preventDefault();navigate({page:"inventory"})}}><i aria-hidden="true"/><span>Auto<b>Ledger</b></span></a>
-    {session?.authenticated && <nav><button aria-current={view.page!=="rates"?"page":undefined} onClick={()=>navigate({page:"inventory"})}>{t.inventory}</button>
-    {canManage && <button aria-current={view.page==="rates"?"page":undefined} onClick={()=>navigate({page:"rates"})}>{t.rates}</button>}</nav>}
+    {session?.authenticated && <nav><button aria-current={view.page==="inventory" || view.page==="card"?"page":undefined} onClick={()=>navigate({page:"inventory"})}>{t.inventory}</button>
+    {canManage && <><button aria-current={view.page==="rates"?"page":undefined} onClick={()=>navigate({page:"rates"})}>{t.rates}</button>
+      <button aria-current={view.page==="import"?"page":undefined} onClick={()=>navigate({page:"import"})}>{importCopy[lang].title}</button></>}</nav>}
     <div className="side-bottom"><LanguageSelect lang={lang} change={setLang}/></div></aside>
     <div className="main"><div className="top"><span>{t.desk}</span>{session?.authenticated && <div><b>{session.userName}</b><span>{roleLabel}</span><button onClick={async()=>{try{await post("/logout",{});sessionChannel.current?.postMessage("changed");expire()}catch(e){setFault(problemLabel(e))}}}>{t.logout}</button></div>}</div>
     <main>{fault && <p className="error" role="alert">{t[fault]} <button onClick={()=>session?.authenticated?reload(n=>n+1):recheck(n=>n+1)}>{t.retry}</button></p>}
@@ -103,6 +107,9 @@ function App(){
         <Form t={t} submitLabel={t.signIn} onSubmit={async v=>{const next=await request<Session>("/login",session.csrfToken,{userName:v.userName,password:v.password});sessionChannel.current?.postMessage("changed");clear();setSession(next)}}>
           <label>{t.identity}<input name="userName" autoComplete="username" required /></label>
           <label>{t.password}<input name="password" type="password" autoComplete="current-password" required /></label></Form></section>) :
+      view.page==="import" ? (canManage ?
+        <VehicleImport key={session.userName} lang={lang} csrfToken={session.csrfToken} onExpired={expire}/> :
+        <section><p role="alert">{t.denied}</p><button onClick={()=>navigate({page:"inventory"})}>{t.back}</button></section>) :
       view.page==="card" && card ? <VehicleCard card={card} t={t} lang={lang} role={role} onAction={openAction} back={()=>navigate({page:"inventory"})}/> :
       view.page==="rates" && canManage ? <><h1>{t.rates}</h1><div className="rate-layout"><RateForm t={t} onSubmit={async v=>{await post("/exchange-rates",{currency:v.currency,rateDate:v.rateDate,unitsPerUsd:v.unitsPerUsd,source:v.source});setNotice("rateSaved");reload(n=>n+1)}}/>
       {rates.length>0 && <section className="panel"><div className="scroll"><table><thead><tr><th>{t.currency}</th><th>{t.date}</th><th>{t.rate}</th><th>{t.source}</th></tr></thead><tbody>{rates.map(r=><tr key={r.currency+r.rateDate}><th>{r.currency}</th><td><time dateTime={r.rateDate}>{calendarDate(r.rateDate,lang)}</time></td><td>{rateNumber(r.unitsPerUsd,lang)}</td><td>{r.source}</td></tr>)}</tbody></table></div></section>}</div></> :
@@ -112,7 +119,7 @@ function App(){
           {rows.map(row=><tr key={row.stockId}><th><button className="link" onClick={()=>navigate({page:"card",stockId:row.stockId})}>{row.stockId}</button></th>
           <td>{statusText(row.status,t)}</td></tr>)}</tbody></table></div>
           {!loading&&!fault&&rows.length===0&&<p>{t.empty}</p>}</section></> : view.page==="card"&&!loading&&!card ? <button onClick={()=>navigate({page:"inventory"})}>{t.back}</button>:null}
-      {loading&&<p role="status">{t.loading}</p>}
+      {loading&&view.page!=="import"&&<p role="status">{t.loading}</p>}
       {session?.authenticated && action && <EntryDialog key={action} action={action} t={t} lang={lang} changeLang={setLang} close={()=>setAction(null)} submit={save}/>}
     </main></div></div>;
 }

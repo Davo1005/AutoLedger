@@ -77,6 +77,15 @@ internal static class LedgerEndpoints
         static LedgerActor Actor(HttpContext ctx) => new(ctx.User.FindFirstValue("tenant")!, ctx.User.Identity!.Name!, ctx.User.FindFirstValue(ClaimTypes.Role)!);
         var secured = api.MapGroup("").RequireAuthorization();
         var writers = secured.MapGroup("").RequireAuthorization(policy => policy.RequireRole("owner"));
+        var imports = writers.MapGroup("/vehicle-imports").WithMetadata(
+            new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(VehicleImportCsv.MaxJsonBytes));
+        imports.MapPost("/preview", (VehicleImportInput input, HttpContext ctx, VehicleImportService service, CancellationToken ct) =>
+            service.PreviewAsync(Actor(ctx).TenantId, input, ct));
+        imports.MapPost("/commit", async (VehicleImportInput input, HttpContext ctx, VehicleImportService service, CancellationToken ct) =>
+        {
+            var result = await service.CommitAsync(Actor(ctx), input, ct);
+            return Results.Json(result, statusCode: result.SavedCount == 0 ? 409 : 200);
+        });
         var sales = secured.MapGroup("").RequireAuthorization(policy => policy.RequireRole("owner", "sales"));
         secured.MapGet("/vehicles/{stockId}", (string stockId, HttpContext ctx, LedgerService ledger, CancellationToken ct) =>
             ledger.ReadAsync(Actor(ctx), stockId, ct));

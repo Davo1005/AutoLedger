@@ -32,6 +32,16 @@ input,select{border:1px solid #afc0b4;background:white;border-radius:5px;padding
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}form p{font-size:14px;color:#536456}
 .submit{justify-self:start}.lookup{padding:14px 20px}.lookup fieldset{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.lookup label{min-width:200px}.login,.form-panel{max-width:500px;padding:28px}.login form,.form-panel form{margin-top:22px}.form-panel p{padding:0}
 dialog > label{margin-bottom:16px}
+.import-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}
+.import-picker{position:relative;display:inline-block;border:1px solid #afc0b4;border-radius:6px;background:white;padding:.58rem .95rem;cursor:pointer}
+.import-picker input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.import-picker:focus-within{outline:3px solid #bc7228;outline-offset:3px}
+#import-filename{max-width:100%;overflow-wrap:anywhere}
+.vehicle-import caption{text-align:left;font-weight:650;padding:12px 0}
+.vehicle-import td:last-child{white-space:normal;min-width:12rem}
+.vehicle-import td ul{padding-inline-start:1.2em;margin:0}
+.vehicle-import [role="status"]:not(:empty){margin:12px 0}
+@media(max-width:720px){.app nav{flex-wrap:wrap}}
 dialog{width:min(430px,calc(100vw - 32px));padding:22px;box-shadow:0 20px 70px #12281b39}dialog::backdrop{background:#12231f78}dialog header{margin-bottom:20px}dialog header button{font-size:22px;line-height:1;padding:5px 9px}
 .error,.notice{padding:12px 15px;margin-bottom:14px;overflow-wrap:anywhere}.error{color:#81341e;background:#fcf0e8;border-left:3px solid #aa5938}.notice{color:#21563b;background:#e3f1e1;border-left:3px solid #5d8652}
 @media(max-width:960px){.app{grid-template-columns:170px minmax(0,1fr)}.brand{font-size:22px}.metrics{gap:6px}.metrics>div{padding:13px}.settlement{grid-template-columns:repeat(2,minmax(0,1fr))}}

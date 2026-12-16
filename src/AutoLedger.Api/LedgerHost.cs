@@ -45,6 +45,7 @@ public static class LedgerHost
             throw new InvalidOperationException("Configure ConnectionStrings__AutoLedger for the PostgreSQL database.");
         builder.Services.AddDbContext<LedgerDb>(options => options.UseNpgsql(connection));
         builder.Services.AddScoped<LedgerService>();
+        builder.Services.AddScoped<VehicleImportService>();
         if (builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("AutoLedger:LocalIdleStop"))
         {
             builder.Services.AddSingleton<LocalPreviewLifetime>();
@@ -52,11 +53,13 @@ public static class LedgerHost
         }
         builder.Services.AddSingleton(TimeProvider.System);
         if (builder.Environment.IsDevelopment()) builder.Services.AddSingleton<LocalPageLeases>();
-        builder.Services.AddDataProtection().SetApplicationName("AutoLedger/" + builder.Environment.EnvironmentName);
+        var temporaryFixture = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("AutoLedger:TemporaryFixture");
+        var protection = builder.Services.AddDataProtection().SetApplicationName("AutoLedger/" + builder.Environment.EnvironmentName);
+        if (temporaryFixture) protection.UseEphemeralDataProtectionProvider();
         builder.Services.AddSingleton<IPasswordHasher<Member>, PasswordHasher<Member>>();
         builder.Services.AddAuthentication("ledger").AddCookie("ledger", options =>
         {
-            options.Cookie.Name = "AutoLedger.Session";
+            options.Cookie.Name = temporaryFixture ? "AutoLedger.Test.Session" : "AutoLedger.Session";
             options.Cookie.SameSite = SameSiteMode.Strict;
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
             options.ExpireTimeSpan = TimeSpan.FromHours(4);
@@ -68,7 +71,7 @@ public static class LedgerHost
         builder.Services.AddAntiforgery(options =>
         {
             options.HeaderName = "X-CSRF-TOKEN";
-            options.Cookie.Name = "AutoLedger.Csrf";
+            options.Cookie.Name = temporaryFixture ? "AutoLedger.Test.Csrf" : "AutoLedger.Csrf";
             options.Cookie.SameSite = SameSiteMode.Strict;
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
         });
