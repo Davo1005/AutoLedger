@@ -1,0 +1,12 @@
+.git
+.local
+.env
+**/node_modules
+**/obj
+**/bin
+**/dist
+**/playwright-report
+**/test-results
+qa
+docs
+marketing

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AutoLedger</title>
+  <link rel="stylesheet" href="presentation.css">
+  <script defer src="presentation.js"></script>
+</head>
+<body>
+  <header class="top"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>AutoLedger</div>
+    <nav aria-label="Language / Լեզու / Язык">
+      <a href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="#hy" lang="hy" hreflang="hy" aria-label="Հայերեն">ՀԱՅ</a>
+      <a href="#ru" lang="ru" hreflang="ru" aria-label="Русский">РУС</a>
+    </nav>
+  </header>
+  <main>
+    <div class="spread">
+      <section class="pitch" aria-labelledby="headline">
+        <p class="eyebrow" data-copy="audience"></p><h1 id="headline" data-copy="headline"></h1>
+        <p class="intro" data-copy="intro"></p>
+        <button type="button" class="primary" id="start"></button>
+        <p class="fine" data-copy="offline"></p>
+      </section>
+      <section class="sheet" aria-labelledby="ledger-title">
+        <div class="sheet-top"><span data-copy="stock"></span><strong>AL-DEMO-001</strong></div>
+        <h2 id="ledger-title" data-copy="ledger"></h2>
+        <table><caption class="sr" data-copy="ledger"></caption>
+          <tbody>
+            <tr><th scope="row" data-copy="purchase"></th><td data-amount="purchase"></td></tr>
+            <tr><th scope="row" data-copy="shipping"></th><td data-amount="shipping"></td></tr>
+            <tr><th scope="row"><span data-copy="repairs"></span><small data-copy="rate"></small></th><td data-amount="repairs"></td></tr>
+            <tr class="total"><th scope="row" data-copy="cost"></th><td data-amount="landed"></td></tr>
+            <tr><th scope="row" data-copy="sale"></th><td data-amount="sale"></td></tr>
+          </tbody></table>
+        <div class="profit"><span data-copy="margin"></span><strong data-amount="profit"></strong></div>
+        <p class="footnote" data-copy="worked"></p>
+      </section>
+    </div>
+    <section id="pilot" hidden aria-labelledby="pilot-title">
+      <h2 id="pilot-title" tabindex="-1" data-copy="pilot"></h2>
+      <p id="dates"></p>
+      <ol><li data-copy="dayOne"></li><li data-copy="mid"></li><li data-copy="end"></li></ol>
+      <div class="balance">
+        <label for="received" data-copy="received"></label>
+        <input id="received" type="number" min="0" max="18000" step="0.01" inputmode="decimal" aria-describedby="receipt-error">
+        <p id="receipt-error" class="error" role="status"></p>
+        <p><span data-copy="due"></span> <strong><output id="due" for="received"></output></strong></p>
+      </div>
+      <label for="decision" data-copy="decision"></label>
+      <select id="decision"><option value="" data-copy="choose"></option><option value="reconciled" data-copy="match"></option><option value="retry" data-copy="retry"></option><option value="stop" data-copy="stop"></option></select>
+      <div class="actions"><button id="finish" type="button" data-copy="finish"></button><button id="export" type="button" data-copy="export"></button></div>
+      <p id="status" role="status"></p>
+      <p><a href="../docs/business/pilot.md" data-copy="guide"></a></p>
+    </section>
+    <div class="notes">
+      <section><h2 data-copy="evaluate"></h2><p data-copy="evaluateCopy"></p><a href="../qa/autoledger-001.md" data-copy="qa"></a></section>
+      <section><h2 data-copy="pricing"></h2><p data-copy="priceCopy"></p><a href="../docs/business/finance.md" data-copy="terms"></a></section>
+    </div>
+  </main>
+  <noscript><p>Open the printable guide / Տպվող ուղեցույց / Печатная версия — <a href="../docs/business/sales-one-pager.md">EN · ՀԱՅ · РУС</a></p></noscript>
+</body></html>

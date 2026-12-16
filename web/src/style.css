@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+:root{color:#182e31;background:#f4f5f1;font-family:"Inter","Segoe UI",Arial,sans-serif;line-height:1.48;font-synthesis:none}
+button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}
+button{cursor:pointer;color:#17433c;background:#fff;border:1px solid #b9c7be;border-radius:6px;padding:.58rem .95rem;font-weight:600}
+button:hover,.download:hover{background:#eff5ef}button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:3px solid #bc7228;outline-offset:3px}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100dvh}aside{background:#173b36;color:#f8f9f1;padding:34px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;padding:0 6px;font-size:26px;letter-spacing:-1.5px;font-weight:300}.brand b{font-weight:700}
+.brand i{width:30px;height:30px;flex-shrink:0;background:repeating-linear-gradient(108deg,#c8df8c 0 5px,transparent 5px 9px);clip-path:polygon(25% 5%,100% 5%,75% 95%,0 95%)}
+nav{margin-top:54px;display:grid;gap:6px}nav button{text-align:left;background:transparent;border:0;color:#d9e6dc;padding:12px;font-size:15px}
+nav button:hover,nav button[aria-current]{color:white;background:#2a5047}
+.side-bottom{margin-top:auto;padding:28px 6px 0}.side-bottom label{color:#cedfd3;font-size:12px}.side-bottom select{background:#21473f;color:#fff;border-color:#5c766c}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px clamp(18px,4vw,56px);background:#fff;border-bottom:1px solid #d4ddd4;color:#56675f;font-size:14px}.top>div,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top button{font-size:13px}
+main{max-width:1470px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,4vw,56px) 48px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.045em;line-height:1.17;font-weight:650}
+h2{font-size:clamp(18px,2vw,23px);letter-spacing:-.025em;line-height:1.3}
+.heading,.panel header,dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.heading{margin-bottom:24px}.overline{font-size:12px;color:#53675b;font-weight:650;letter-spacing:.05em;margin-bottom:8px}
+.crumb,.link{background:transparent;border:0;padding:4px 0;color:#286447}.crumb{margin-bottom:20px}.link:hover,.crumb:hover{text-decoration:underline}.link{font-variant-numeric:tabular-nums}
+.status{border:1px solid #c5d3b9;background:#e7efdb;color:#365329;padding:4px 10px;border-radius:100px;font-size:13px;font-weight:600}.status.sold{color:#175043;background:#deeee7}
+.state-block{display:grid;justify-items:end;gap:4px}.state-block small{color:#526256}
+.rate-layout{display:flex;align-items:start;gap:18px;flex-wrap:wrap}.rate-layout>section{flex:1 1 310px;min-width:0}
+.solid{background:#295947;border-color:#295947;color:#fff}.solid:hover{background:#1e4738}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.metrics>div{display:flex;flex-direction:column;gap:9px;padding:20px;background:#fff;border:1px solid #d3ddd4;border-radius:9px}.metrics span,dt{color:#56675f;font-size:13px}.metrics strong{font-variant-numeric:tabular-nums;font-size:clamp(19px,2vw,31px);letter-spacing:-.04em;white-space:normal}.metrics .primary{background:#e6efd9;border-color:#c2d3ae}.panel,.login,dialog{border:1px solid #d1dacf;background:#fff;border-radius:10px;color:#182e31}
+.panel{margin:17px 0}.panel header{padding:17px 20px;border-bottom:1px solid #dae1d8}.panel p{padding:16px 20px;color:#54655e}
+.scroll{overflow:auto}.scroll table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:left;padding:13px 17px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e3e9e1}
+thead th{background:#f6f8f3;color:#526256;font-size:12px;font-weight:650}tbody tr:last-child>*{border-bottom:0}
+.settlement{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:18px 20px;gap:16px}dd{margin:4px 0 0;font-weight:650;font-variant-numeric:tabular-nums}.download{color:#2d5946;font-weight:650}
+form fieldset{padding:0;border:0;min-width:0;margin:0;display:grid;gap:15px}label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select{border:1px solid #afc0b4;background:white;border-radius:5px;padding:9px 10px;color:inherit;width:100%;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}form p{font-size:14px;color:#536456}
+.submit{justify-self:start}.lookup{padding:14px 20px}.lookup fieldset{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.lookup label{min-width:200px}.login,.form-panel{max-width:500px;padding:28px}.login form,.form-panel form{margin-top:22px}.form-panel p{padding:0}
+dialog > label{margin-bottom:16px}
+dialog{width:min(430px,calc(100vw - 32px));padding:22px;box-shadow:0 20px 70px #12281b39}dialog::backdrop{background:#12231f78}dialog header{margin-bottom:20px}dialog header button{font-size:22px;line-height:1;padding:5px 9px}
+.error,.notice{padding:12px 15px;margin-bottom:14px;overflow-wrap:anywhere}.error{color:#81341e;background:#fcf0e8;border-left:3px solid #aa5938}.notice{color:#21563b;background:#e3f1e1;border-left:3px solid #5d8652}
+@media(max-width:960px){.app{grid-template-columns:170px minmax(0,1fr)}.brand{font-size:22px}.metrics{gap:6px}.metrics>div{padding:13px}.settlement{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.app{display:block}aside{padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.brand{padding:0;font-size:21px}.brand i{width:24px;height:24px}nav{grid-row:2;grid-column:1/-1;display:flex;margin:0;gap:6px}nav button{font-size:13px;padding:7px 10px}.side-bottom{padding:0;margin:0;grid-column:2;grid-row:1;justify-self:end}.side-bottom label{font-size:11px;display:flex;align-items:center}.side-bottom select{width:auto;font-size:13px;padding:5px}.top{min-height:42px}.top button{padding:3px 8px}main{padding-top:16px}.metrics{grid-template-columns:1fr}.metrics>div{flex-direction:row;align-items:center;justify-content:space-between}.heading{margin-bottom:14px}.settlement{font-size:14px}.panel header{padding:14px}.panel button{font-size:13px}}

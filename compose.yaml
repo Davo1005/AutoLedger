@@ -1,0 +1,46 @@
+name: autoledger
+services:
+  db:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_DB: autoledger
+      POSTGRES_PASSWORD: ${AL_DB_ADMIN_PASSWORD:?set AL_DB_ADMIN_PASSWORD}
+      AL_DB_APP_PASSWORD: ${AL_DB_APP_PASSWORD:?set AL_DB_APP_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+      - ./deploy/init-role.sh:/docker-entrypoint-initdb.d/10-role.sh:ro
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d autoledger"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    environment:
+      ConnectionStrings__AutoLedger: Host=db;Database=autoledger;Username=al_app;Password=${AL_DB_APP_PASSWORD:?set AL_DB_APP_PASSWORD}
+      ASPNETCORE_ENVIRONMENT: Development
+      AutoLedger__DemoPassword: ${AL_DEMO_PASSWORD:?set AL_DEMO_PASSWORD}
+      AutoLedger__SalesPassword: ${AL_DEMO_SALES_PASSWORD:?set a separate sales password}
+      AutoLedger__AccountantPassword: ${AL_DEMO_ACCOUNTANT_PASSWORD:?set a separate accountant password}
+      AutoLedger__OtherOwnerPassword: ${AL_DEMO_OTHER_OWNER_PASSWORD:?set a separate second-tenant password}
+    ports: ["127.0.0.1:${AL_HTTP_PORT:-5412}:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [private]
+    volumes:
+      - keys:/home/app/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /ready HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -n1 <&3 | grep -q ' 200 '"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+networks:
+  private:
+    internal: true
+volumes:
+  database:
+  keys:

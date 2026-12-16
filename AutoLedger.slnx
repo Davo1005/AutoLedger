@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/AutoLedger.Api/AutoLedger.Api.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Unit/AutoLedger.Unit.csproj" />
+    <Project Path="tests/Integration/AutoLedger.Integration.csproj" />
+  </Folder>
+</Solution>

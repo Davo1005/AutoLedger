@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/playwright-report/
+**/test-results/
+.local/
+.env
+*.user
+*.trx
+*.db
+__pycache__/
+*.pyc

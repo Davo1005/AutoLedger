@@ -1,0 +1,70 @@
+export const en = {
+  stockFormat:"Enter up to 40 letters, digits or hyphens. Start with a letter or digit.", exists:"This record already exists.", purchaseCurrency:"Record the purchase in USD.", invalidRate:"Check the AMD rate, date and source.", paymentLimit:"Record a sale and enter a payment within the remaining balance.",
+  records:"Records", status:"Status", download:"Download CSV", owner:"Owner", salesRole:"Sales", accountant:"Accountant", other:"Other",
+  credentials:"Incorrect login or password.", sessionRequired:"Sign in to continue.", reservationActive:"This vehicle already has an active reservation.", invalidAmount:"Enter a valid positive amount.", csrf:"Refresh the page and try again.", limited:"Too many attempts. Try again later.",
+  desk:"Dealer workspace", inventory:"Vehicle records", rates:"Exchange rates", language:"Language", release:"Release reservation",
+  stock:"Stock ID", open:"Open vehicle", create:"Register vehicle", record:"Vehicle record", currency:"Currency",
+  base:"Reporting currency", lookup:"Find a vehicle", lookupHint:"Enter the stock ID to open a saved vehicle record.",
+  purchase:"Purchase price", costs:"Cost ledger", add:"Add expense", sale:"Record sale", pay:"Record payment",
+  shipping:"Shipping", repair:"Repair", acquisition:"Acquisition", landed:"Landed cost", gross:"Gross profit",
+  expense:"Expense type", original:"Original amount", rate:"Units per USD", date:"Rate date", source:"Rate source", usd:"USD equivalent",
+  settlement:"Sale and payments", proceeds:"Sale price", paid:"Payments received", balance:"Balance due", sales:"Recorded sales",
+  available:"In stock", sold:"Sold", pending:"Awaiting sale", amount:"Amount", save:"Save", cancel:"Cancel", close:"Close",
+  back:"Back to records", rateHint:"Save the number of currency units equal to one US dollar for a given date.",
+  rateHelp:"For AMD, save an exchange rate for the expense date before recording the expense.",
+  updated:"Record saved.", rateSaved:"Exchange rate saved.", busy:"Saving…", loading:"Loading…",
+  retry:"Try again", error:"The request could not be completed.", missing:"Vehicle not found.", conflict:"The operation conflicts with the current record. Reopen it to check its status.",
+  duplicate:"A sale is already recorded for this vehicle.", offline:"Could not reach the local service.", none:"—",
+  saleHint:"Confirm the final sale price for this vehicle.", confirm:"Confirm sale", detail:"Vehicle details",
+  openSaved:"Open an existing record", empty:"Register the first vehicle to start its cost ledger.",
+  reserve:"Reserve vehicle", reserved:"Reserved", customer:"Customer", reference:"Reference", identity:"Login", signIn:"Sign in",
+  password:"Password", email:"Email", denied:"You do not have access to this record.", invalid:"Check the entered values.", expires:"Expires", logout:"Sign out"
+};
+type Copy = Record<keyof typeof en, string>;
+const hy: Copy = {
+  stockFormat:"Մուտքագրեք մինչև 40 լատինատառ տառ, թվանշան կամ գծիկ։ Սկսեք տառով կամ թվանշանով։", exists:"Այս գրառումն արդեն կա։", purchaseCurrency:"Գնումը գրանցեք ԱՄՆ դոլարով։", invalidRate:"Ստուգեք դրամի փոխարժեքը, ամսաթիվը և աղբյուրը։", paymentLimit:"Գրանցեք վաճառքը և մուտքագրեք վճարում մնացած պարտքի սահմաններում։",
+  records:"Քարտեր", status:"Կարգավիճակ", download:"Ներբեռնել CSV", owner:"Սեփականատեր", salesRole:"Վաճառող", accountant:"Հաշվապահ", other:"Այլ",
+  credentials:"Մուտքանունը կամ գաղտնաբառը սխալ է։", sessionRequired:"Շարունակելու համար մուտք գործեք։", reservationActive:"Այս մեքենան արդեն ամրագրված է։", invalidAmount:"Մուտքագրեք վավեր դրական գումար։", csrf:"Թարմացրեք էջը և կրկին փորձեք։", limited:"Չափազանց շատ փորձեր։ Ավելի ուշ կրկին փորձեք։",
+  desk:"Դիլերի աշխատասեղան", inventory:"Մեքենաների քարտեր", rates:"Փոխարժեքներ", language:"Լեզու", release:"Չեղարկել ամրագրումը",
+  stock:"Մեքենայի կոդ", open:"Բացել մեքենան", create:"Գրանցել մեքենա", record:"Մեքենայի քարտ", currency:"Արժույթ",
+  base:"Հաշվառման արժույթ", lookup:"Գտնել մեքենան", lookupHint:"Մուտքագրեք մեքենայի կոդը՝ պահպանված քարտը բացելու համար։",
+  purchase:"Գնման գին", costs:"Ծախսերի մատյան", add:"Ավելացնել ծախս", sale:"Գրանցել վաճառք", pay:"Գրանցել վճարում",
+  shipping:"Առաքում", repair:"Նորոգում", acquisition:"Ձեռքբերում", landed:"Ինքնարժեք", gross:"Համախառն շահույթ",
+  expense:"Ծախսի տեսակ", original:"Սկզբնական գումար", rate:"Միավոր մեկ USD-ի դիմաց", date:"Փոխարժեքի ամսաթիվ", source:"Փոխարժեքի աղբյուր", usd:"USD համարժեք",
+  settlement:"Վաճառք և վճարումներ", proceeds:"Վաճառքի գին", paid:"Ստացված վճարումներ", balance:"Վճարման մնացորդ", sales:"Գրանցված վաճառքներ",
+  available:"Առկա է", sold:"Վաճառված", pending:"Վաճառքի սպասման մեջ", amount:"Գումար", save:"Պահպանել", cancel:"Չեղարկել", close:"Փակել",
+  back:"Վերադառնալ քարտերին", rateHint:"Ընտրված օրվա համար գրանցեք, թե տվյալ արժույթի քանի միավորն է մեկ ԱՄՆ դոլար։",
+  rateHelp:"AMD-ով ծախս գրանցելուց առաջ պահպանեք այդ օրվա փոխարժեքը։",
+  updated:"Տվյալները պահպանվեցին։", rateSaved:"Փոխարժեքը պահպանվեց։", busy:"Պահպանվում է…", loading:"Բեռնվում է…",
+  retry:"Կրկին փորձել", error:"Չհաջողվեց կատարել գործողությունը։", missing:"Մեքենան չի գտնվել։", conflict:"Գործողությունը հակասում է քարտի ընթացիկ վիճակին։ Վերաբացեք քարտը։",
+  duplicate:"Այս մեքենայի վաճառքն արդեն գրանցված է։", offline:"Չհաջողվեց միանալ տեղական ծառայությանը։", none:"—",
+  saleHint:"Հաստատեք այս մեքենայի վերջնական վաճառքի գինը։", confirm:"Հաստատել վաճառքը", detail:"Մեքենայի տվյալներ",
+  openSaved:"Բացել պահպանված քարտ", empty:"Գրանցեք առաջին մեքենան և սկսեք վարել դրա ծախսերի մատյանը։",
+  reserve:"Ամրագրել մեքենան", reserved:"Ամրագրված", customer:"Հաճախորդ", reference:"Հղում", identity:"Մուտք", signIn:"Մուտք գործել",
+  password:"Գաղտնաբառ", email:"Էլ․ փոստ", denied:"Այս քարտին հասանելիություն չունեք։", invalid:"Ստուգեք մուտքագրված արժեքները։",expires:"Ավարտ", logout:"Դուրս գալ"
+};
+const ru: Copy = {
+  stockFormat:"Введите до 40 латинских букв, цифр или дефисов. Начните с буквы или цифры.", exists:"Такая запись уже есть.", purchaseCurrency:"Укажите цену покупки в долларах США.", invalidRate:"Проверьте курс драма, дату и источник.", paymentLimit:"Оформите продажу и укажите платёж в пределах остатка долга.",
+  records:"Карточки", status:"Статус", download:"Скачать CSV", owner:"Владелец", salesRole:"Продавец", accountant:"Бухгалтер", other:"Прочее",
+  credentials:"Неверный логин или пароль.", sessionRequired:"Войдите, чтобы продолжить.", reservationActive:"Этот автомобиль уже зарезервирован.", invalidAmount:"Введите допустимую положительную сумму.", csrf:"Обновите страницу и повторите попытку.", limited:"Слишком много попыток. Повторите позже.",
+  desk:"Рабочее место дилера", inventory:"Карточки машин", rates:"Курсы валют", language:"Язык", release:"Снять резерв",
+  stock:"Код автомобиля", open:"Открыть автомобиль", create:"Добавить автомобиль", record:"Карточка автомобиля", currency:"Валюта",
+  base:"Валюта учёта", lookup:"Найти автомобиль", lookupHint:"Введите код автомобиля, чтобы открыть сохранённую карточку.",
+  purchase:"Цена покупки", costs:"Реестр затрат", add:"Добавить расход", sale:"Оформить продажу", pay:"Записать платёж",
+  shipping:"Доставка", repair:"Ремонт", acquisition:"Покупка", landed:"Себестоимость", gross:"Валовая прибыль",
+  expense:"Вид расхода", original:"Исходная сумма", rate:"Единиц за USD", date:"Дата курса", source:"Источник курса", usd:"Эквивалент в USD",
+  settlement:"Продажа и платежи", proceeds:"Цена продажи", paid:"Получено", balance:"К оплате", sales:"Число продаж",
+  available:"В наличии", sold:"Продан", pending:"Ожидает продажи", amount:"Сумма", save:"Сохранить", cancel:"Отмена", close:"Закрыть",
+  back:"К карточкам", rateHint:"Укажите, сколько единиц валюты соответствует одному доллару США на выбранную дату.",
+  rateHelp:"Для расхода в AMD сначала сохраните обменный курс на дату операции.",
+  updated:"Запись сохранена.", rateSaved:"Курс сохранён.", busy:"Сохранение…", loading:"Загрузка…",
+  retry:"Повторить", error:"Операцию не удалось выполнить.", missing:"Автомобиль не найден.", conflict:"Операция недоступна в текущем состоянии. Откройте карточку заново.",
+  duplicate:"Продажа этого автомобиля уже зарегистрирована.", offline:"Не удалось подключиться к локальному сервису.", none:"—",
+  saleHint:"Подтвердите окончательную цену продажи этого автомобиля.", confirm:"Подтвердить продажу", detail:"Данные автомобиля",
+  openSaved:"Открыть карточку", empty:"Зарегистрируйте первый автомобиль, чтобы вести учёт его затрат.",
+  reserve:"Зарезервировать",reserved:"Зарезервирован",customer:"Клиент",reference:"Основание",identity:"Вход",signIn:"Войти",password:"Пароль",email:"Электронная почта",
+  denied:"У вас нет доступа к этой записи.",invalid:"Проверьте введённые данные.",expires:"Окончание", logout:"Выйти"
+};
+export const translations = {en, hy, ru};
+export type Lang = keyof typeof translations;
+export type Labels = Copy;
